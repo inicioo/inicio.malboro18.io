@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe6e6, #ffd6e0);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 150px;
+            width: 100%;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #btnSi {
+            background-color: #00b894;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        #btnNo {
+            background-color: #d63031;
+            color: white;
+            position: fixed;
+            z-index: 10;
+            transition: left 0.15s ease, top 0.15s ease;
+        }
+
+        #mensaje {
+            display: none;
+        }
+
+        .corazones {
+            font-size: 3rem;
+            animation: latido 1s infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="musica" loop>
+        <source src="Sirena.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="contenido">
+
+        <h1>¿Te gustaría salir conmigo a ver la película celine? </h1>
+
+        <div class="buttons">
+            <button id="btnSi" onclick="aceptar()">
+                ¡Sí!
+            </button>
+
+            <button id="btnNo">
+                No
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+
+        const btnSi = document.getElementById("btnSi");
+        const btnNo = document.getElementById("btnNo");
+        const musica = document.getElementById("musica");
+
+        let escalaSi = 1;
+
+        document.addEventListener("click", () => {
+            musica.play().catch(() => {});
+        }, { once: true });
+
+
+        function moverBtn() {
+
+            const margen = 20;
+
+            const ancho = btnNo.offsetWidth;
+            const alto = btnNo.offsetHeight;
+
+            const maxX = window.innerWidth - ancho - margen;
+            const maxY = window.innerHeight - alto - margen;
+
+            const x = Math.max(
+                margen,
+                Math.random() * maxX
+            );
+
+            const y = Math.max(
+                margen,
+                Math.random() * maxY
+            );
+
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+
+            escalaSi += 0.15;
+
+            btnSi.style.transform = `scale(${escalaSi})`;
+        }
+
+
+        btnNo.addEventListener("mouseenter", moverBtn);
+
+        btnNo.addEventListener("click", function(e) {
+            e.preventDefault();
+            moverBtn();
+        });
+
+        btnNo.addEventListener("touchstart", function(e) {
+            e.preventDefault();
+            moverBtn();
+        });
+
+
+        function aceptar() {
+
+            musica.play().catch(() => {});
+
+            document.body.innerHTML = `
+                <div style="
+                    text-align: center;
+                    padding: 20px;
+                    font-family: Arial, sans-serif;
+                ">
+
+                    
+                    <h1 style="
+                        color: #00b894;
+                        font-size: 3rem;
+                    ">
+                        ¡No sabia que poner xd! 
+                    </h1>
+
+                    <p style="
+                        font-size: 1.5rem;
+                        color: #555;
+                    ">
+                    </p>
+
+                    <p style="
+                        font-size: 1.2rem;
+                    ">
+                    </p>
+
+                </div>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
